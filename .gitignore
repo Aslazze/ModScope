@@ -1,0 +1,15 @@
+*.[jJ][aA][rR]
+*.jar.disabled
+*.class
+*.py[cod]
+__pycache__/
+.pytest_cache/
+.venv/
+.tmp/
+.uv-cache/
+node_modules/
+frontend/dist/
+test-results/
+playwright-report/
+.env
+.DS_Store
