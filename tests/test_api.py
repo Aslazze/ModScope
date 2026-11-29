@@ -91,3 +91,16 @@ def test_report_escapes_untrusted_markup(client):
     report = client.get(f"/api/analyses/{batch}/report/md").text
     assert "<script>" not in report
     assert r"\!\[img\]\(" in report
+
+
+@pytest.mark.parametrize(("locale", "expected"), [
+    ("fr-CA", "Archive ZIP illisible."),
+    ("en-US", "Unreadable ZIP archive."),
+    ("nl-NL", "Unreadable ZIP archive."),
+])
+def test_import_diagnostics_follow_the_requested_locale(client, locale, expected):
+    client.headers["X-Modscope-Language"] = locale
+    batch = start(client)
+    upload(client, batch, "broken.jar", b"bad")
+    result = client.post(f"/api/imports/{batch}/finish").json()
+    assert result["issues"][0]["message"] == expected

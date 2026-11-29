@@ -55,6 +55,9 @@ code { font-family: var(--mono); font-size: .92em; overflow-wrap: anywhere; }
 .sidebar-foot > span { color: var(--dim); margin-left: auto; font: 10px var(--mono); }
 
 .workspace { min-width: 0; }
+[dir="rtl"] .sidebar { border-right: 0; border-inline-end: 1px solid #272638; }
+[dir="rtl"] .nav-item, [dir="rtl"] .brand, [dir="rtl"] .mod-link, [dir="rtl"] .text-button, [dir="rtl"] table { text-align: start; }
+[dir="rtl"] .graph-canvas { direction: ltr; }
 .topbar {
   height: 63px; padding: 0 clamp(20px, 3.3vw, 52px); display: flex; justify-content: space-between;
   align-items: center; border-bottom: 1px solid #272638; background: #13131d;

@@ -19,6 +19,8 @@ Open [MODSCOPE on localhost](http://127.0.0.1:8765) if the browser does not open
 
 ## Explore a modpack
 
+The interface uses the browser language, which usually follows the system language. English, French, Spanish, German, Portuguese, Italian, Russian, Simplified Chinese, Japanese and Arabic are available. Other languages fall back to English.
+
 1. On the dashboard, choose a local folder or select several JARs. Folder selection includes JARs in subfolders. The default profile is the Minecraft client. Before importing, you can select dedicated server or enter runtime versions.
 2. Inspect the mod list, diagnostics, or dependency graph. An arrow points from the mod declaring the relation to its target. Expand a relation or diagnostic to read its source.
 3. Select a mod and choose **Simuler la suppression**. The simulation removes the complete containing archive from its model, including other mods or embedded mods in that JAR. It lists direct and indirect effects, potential effects, optional relations, and mods with no identified impact.

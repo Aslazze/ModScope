@@ -6,6 +6,7 @@ import { expect, test } from '@playwright/test'
 
 const project = fileURLToPath(new URL('../../', import.meta.url))
 const python = process.env.MODSCOPE_PYTHON || join(project, '.venv', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python')
+test.use({ locale: 'fr-FR' })
 
 function fixtures(folder: string) {
   execFileSync(python, ['-m', 'tests.browser_fixtures', folder], { cwd: project })

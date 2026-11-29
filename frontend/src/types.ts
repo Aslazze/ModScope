@@ -1,3 +1,4 @@
+import { language, t } from './i18n'
 export type Loader = 'Fabric' | 'Forge'
 export type Kind = 'required' | 'optional' | 'incompatible'
 export type Status = 'matched' | 'missing' | 'optional_missing' | 'mismatch' | 'declared'
@@ -73,14 +74,14 @@ export interface Impact {
 }
 
 export const kinds: Record<Kind, string> = {
-  required: 'Obligatoire', optional: 'Facultative', incompatible: 'Incompatibilité',
+  required: t("Obligatoire"), optional: t("Facultative"), incompatible: t("Incompatibilité"),
 }
 
 export const statuses: Record<Status, string> = {
-  matched: 'Satisfaite', missing: 'Manquante', optional_missing: 'Facultative absente',
-  mismatch: 'Version hors plage', declared: 'Déclaration applicable', clear: 'Déclaration sans correspondance',
-  unverified: 'Non vérifié', ambiguous: 'Fournisseur ambigu', external: 'Externe · Non vérifié',
-  inactive: 'Hors profil',
+  matched: t("Satisfaite"), missing: t("Manquante"), optional_missing: t("Facultative absente"),
+  mismatch: t("Version hors plage"), declared: t("Déclaration applicable"), clear: t("Déclaration sans correspondance"),
+  unverified: t("Non vérifié"), ambiguous: t("Fournisseur ambigu"), external: t("Externe · Non vérifié"),
+  inactive: t("Hors profil"),
 }
 
 export const statusColor: Record<Status, string> = {
@@ -90,4 +91,4 @@ export const statusColor: Record<Status, string> = {
 }
 
 export const defaultProfile: Profile = { side: 'client', minecraft: '', java: '', fabricloader: '', forge: '' }
-export const number = (value: number) => value.toLocaleString('fr-FR')
+export const number = (value: number) => value.toLocaleString(language)
