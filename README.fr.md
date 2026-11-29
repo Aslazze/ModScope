@@ -19,6 +19,8 @@ Si le navigateur ne s’ouvre pas automatiquement, accédez à [MODSCOPE sur loc
 
 ## Utiliser MODSCOPE
 
+L’interface suit la langue déclarée par le navigateur, généralement celle du système. Les langues disponibles sont l’anglais, le français, l’espagnol, l’allemand, le portugais, l’italien, le russe, le chinois simplifié, le japonais et l’arabe. Pour une autre langue, l’application utilise l’anglais.
+
 1. Dans **Tableau de bord**, choisissez le dossier de mods ou sélectionnez plusieurs fichiers JAR. La sélection d’un dossier inclut ses sous-dossiers. Le profil Client s’applique par défaut. Avant l’import, vous pouvez choisir Serveur dédié et renseigner les versions des composants externes.
 2. Consultez les signalements, filtrez l’inventaire ou ouvrez **Graphe**. La flèche va du mod déclarant vers l’identifiant ciblé. Dépliez une relation pour lire sa règle, sa plage de versions et sa source.
 3. Sélectionnez un mod et cliquez sur **Simuler la suppression**. La simulation retire virtuellement son JAR entier, y compris les éventuels autres mods de la même archive. Consultez les dépendants directs et indirects, les pertes possibles, les relations facultatives et les mods pour lesquels aucun effet n’a été identifié.

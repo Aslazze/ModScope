@@ -1,3 +1,4 @@
+import { t } from './i18n'
 import {
   Background, BackgroundVariant, BaseEdge, Controls, Handle, MarkerType, Position, ReactFlow,
   type Edge, type EdgeProps, type Node, type NodeProps,
@@ -105,7 +106,7 @@ function graphData(analysis: Analysis, enabled: Kind[], focus: string, ghosts: b
       type: 'relation',
       markerEnd: { type: MarkerType.ArrowClosed, color: colors[relation.kind], width: 15, height: 15 },
       style: { stroke: colors[relation.kind], strokeWidth: 1.65, strokeDasharray: relation.kind === 'required' ? undefined : relation.kind === 'optional' ? '5 5' : '2 4' },
-      ariaLabel: `${mods.get(relation.owner)?.name} vers ${relation.target}, ${kinds[relation.kind]}`,
+      ariaLabel: t("{0} vers {1}, {2}", mods.get(relation.owner)?.name, relation.target, kinds[relation.kind]),
     }
     edges.push(edge)
     const pair = [relation.owner, target].sort().join(' → ')
@@ -190,15 +191,15 @@ export function Graph({ analysis, selected, onSelect, impact, compact = false }:
     setEnabled(current => current.includes(kind) ? current.filter(item => item !== kind) : [...current, kind])
   }
 
-  return <section className={`panel graph-panel ${compact ? 'compact' : ''}`} aria-label="Graphe des dépendances">
+  return <section className={`panel graph-panel ${compact ? 'compact' : ''}`} aria-label={t("Graphe des dépendances")}>
     <div className="graph-toolbar">
       <div className="graph-toggles">{(Object.keys(kinds) as Kind[]).map(kind =>
         <button key={kind} className="graph-toggle" aria-pressed={enabled.includes(kind)} onClick={() => toggle(kind)}>
           <span className={`relation-mark ${kind}`} /> {kinds[kind]}
         </button>)}</div>
       {!compact && <div className="graph-options">
-        <button className="graph-toggle" aria-pressed={ghosts} onClick={() => setGhosts(!ghosts)}>Cibles non résolues</button>
-        <button className="graph-toggle" aria-pressed={focus} disabled={!selected} onClick={() => setFocus(!focus)}><Crosshair size={14} /> Voisinage</button>
+        <button className="graph-toggle" aria-pressed={ghosts} onClick={() => setGhosts(!ghosts)}>{t("Cibles non résolues")}</button>
+        <button className="graph-toggle" aria-pressed={focus} disabled={!selected} onClick={() => setFocus(!focus)}><Crosshair size={14} /> {t("Voisinage")}</button>
       </div>}
     </div>
     <div className="graph-canvas">
@@ -209,19 +210,19 @@ export function Graph({ analysis, selected, onSelect, impact, compact = false }:
             nodesDraggable={false} nodesConnectable={false} edgesFocusable={false} elementsSelectable
             fitView fitViewOptions={{ padding: 0.22, maxZoom: 1.15 }} minZoom={0.035} maxZoom={2}
             onlyRenderVisibleElements zoomOnDoubleClick={false}
-            ariaLabelConfig={{ 'controls.ariaLabel': 'Contrôles de zoom', 'controls.zoomIn.ariaLabel': 'Agrandir', 'controls.zoomOut.ariaLabel': 'Réduire', 'controls.fitView.ariaLabel': 'Recentrer' }}>
+            ariaLabelConfig={{ 'controls.ariaLabel': t("Contrôles de zoom"), 'controls.zoomIn.ariaLabel': t("Agrandir"), 'controls.zoomOut.ariaLabel': t("Réduire"), 'controls.fitView.ariaLabel': t("Recentrer") }}>
             <Background id="modscope-grid" variant={BackgroundVariant.Dots} gap={24} size={1.25} color="#34334b" />
             <Controls showInteractive={false} />
           </ReactFlow>
-        : <Empty title="Aucun nœud à afficher" body="Les mods reconnus apparaîtront ici après l’analyse." />}
+        : <Empty title={t("Aucun nœud à afficher")} body={t("Les mods reconnus apparaîtront ici après l’analyse.")} />}
     </div>
     <div className="graph-footer">
-      <span>La flèche va du mod déclarant vers la cible.</span>
-      <span>{number(nodes.length)} nœuds · {number(edges.length)} relations</span>
+      <span>{t("La flèche va du mod déclarant vers la cible.")}</span>
+      <span>{t("{0} nœuds · {1} relations", number(nodes.length), number(edges.length))}</span>
     </div>
     {impact && <div className="graph-impact-legend">
-      <Badge color="red">Archive retirée</Badge><Badge color="orange">Direct</Badge><Badge color="purple">Indirect</Badge>
-      <Badge color="yellow">Impact possible</Badge><Badge color="blue">Lien facultatif ou incompatibilité</Badge>
+      <Badge color="red">{t("Archive retirée")}</Badge><Badge color="orange">{t("Direct")}</Badge><Badge color="purple">{t("Indirect")}</Badge>
+      <Badge color="yellow">{t("Impact possible")}</Badge><Badge color="blue">{t("Lien facultatif ou incompatibilité")}</Badge>
     </div>}
   </section>
 }

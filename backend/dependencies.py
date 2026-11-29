@@ -2,6 +2,7 @@ from collections import defaultdict, deque
 from dataclasses import dataclass
 from typing import Literal
 
+from .i18n import tr
 from .models import Analysis, Declaration, Effect, Impact, Issue, Mod, Profile, Relation
 from .versions import matches
 
@@ -24,14 +25,14 @@ def resolve(
 ) -> tuple[Relation, tuple[str, ...]]:
     fields = dict(**dependency.model_dump(), key=key, owner=mod.key)
     if not applicable(mod.side, profile) or not applicable(dependency.side, profile):
-        return Relation(**fields, status="inactive", explanation=f"Déclaration hors du profil {profile.side}."), ()
+        return Relation(**fields, status="inactive", explanation=tr("Déclaration hors du profil {0}.", profile.side)), ()
 
     kind = dependency.kind
     runtime = dependency.target in RUNTIMES[mod.loader]
     if runtime:
         version = getattr(profile, dependency.target).strip()
         if not version:
-            return Relation(**fields, status="external", explanation="Composant externe : renseignez sa version dans le profil."), ()
+            return Relation(**fields, status="external", explanation=tr("Composant externe : renseignez sa version dans le profil.")), ()
         verdict = matches(mod.loader, version, dependency.ranges)
     else:
         if not candidates:
@@ -39,28 +40,30 @@ def resolve(
                 status = "unverified"
             else:
                 status = {"required": "missing", "optional": "optional_missing", "incompatible": "clear"}[kind]
-            return Relation(**fields, status=status, explanation="Aucun fournisseur de cet identifiant dans l’inventaire du loader et du profil."), ()
+            return Relation(**fields, status=status, explanation=tr("Aucun fournisseur de cet identifiant dans l’inventaire du loader et du profil.")), ()
         if len(candidates) > MAX_CANDIDATE_CHECKS:
-            return Relation(**fields, status="ambiguous", explanation="Trop de fournisseurs concurrents pour vérifier cette déclaration."), ()
+            return Relation(**fields, status="ambiguous", explanation=tr("Trop de fournisseurs concurrents pour vérifier cette déclaration.")), ()
         checks = [(item.key, matches(mod.loader, item.version, dependency.ranges)) for item in candidates]
         eligible = tuple(candidate for candidate, verdict in checks if verdict is not False)
         if len(candidates) > 1:
             return Relation(
                 **fields, status="ambiguous",
-                explanation=f"{len(candidates)} fournisseurs déclarent cet identifiant. Le choix du loader est indéterminé.",
+                explanation=tr("{0} fournisseurs déclarent cet identifiant. Le choix du loader est indéterminé.", len(candidates)),
             ), eligible
         fields["provider"], verdict = checks[0]
         version = candidates[0].version
     if dependency.conditional:
-        status, reason = "unverified", "L’activation par l’annotation Java reste à vérifier."
+        status, reason = "unverified", tr("L’activation par l’annotation Java reste à vérifier.")
     elif verdict is None:
-        status, reason = "unverified", f"Non vérifié : comparaison de version indéterminée pour « {version or 'inconnue'} »."
+        status, reason = "unverified", tr("Non vérifié : comparaison de version indéterminée pour « {0} ».", version or tr("Inconnue"))
     elif kind == "incompatible":
         status = "declared" if verdict else "clear"
-        reason = f"La version {version} {'correspond à' if verdict else 'est hors de'} la plage déclarée comme incompatible."
+        reason = (tr("La version {0} correspond à la plage déclarée comme incompatible.", version)
+                  if verdict else tr("La version {0} est hors de la plage déclarée comme incompatible.", version))
     else:
         status = "matched" if verdict else "mismatch"
-        reason = f"La version {version} {'satisfait' if verdict else 'est hors de'} la plage demandée."
+        reason = (tr("La version {0} satisfait la plage demandée.", version)
+                  if verdict else tr("La version {0} est hors de la plage demandée.", version))
     providers = (fields["provider"],) if not runtime and verdict is not False and fields.get("provider") else ()
     return Relation(**fields, status=status, explanation=reason), providers
 
@@ -80,16 +83,16 @@ def build_inventory(analysis_id: str, profile: Profile, files: int, mods: list[M
             duplicate = len(actual_ids[loader, identifier]) > 1
             sources = " / ".join(mod.source for mod in candidates[:3])
             if len(candidates) > 3:
-                sources += f" / {len(candidates) - 3} autre(s) fournisseur(s)"
+                sources += " / " + tr("{0} autre(s) fournisseur(s)", len(candidates) - 3)
             issues.append(Issue(
                 code="duplicate_id" if duplicate else "ambiguous_alias", level="warning",
-                message=f"{loader} : plusieurs mods fournissent « {identifier} ».",
+                message=tr("{0} : plusieurs mods fournissent « {1} ».", loader, identifier),
                 source=sources,
                 mods=[mod.key for mod in candidates],
             ))
     if len({mod.loader for mod in mods}) > 1:
         issues.append(Issue(
-            code="mixed_loaders", level="warning", message="L’inventaire contient des mods Fabric et Forge. Les relations sont résolues par loader.",
+            code="mixed_loaders", level="warning", message=tr("L’inventaire contient des mods Fabric et Forge. Les relations sont résolues par loader."),
             source="fabric.mod.json / META-INF/mods.toml / mcmod.info",
         ))
 

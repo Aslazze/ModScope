@@ -1,17 +1,19 @@
+import { language, t } from './i18n'
 import type { Analysis, Impact, Profile } from './types'
 
 async function request(path: string, options: RequestInit = {}) {
   const headers = new Headers(options.headers)
   headers.set('X-Modscope', 'local')
+  headers.set('X-Modscope-Language', language)
   let response: Response
   try {
     response = await fetch(`/api${path}`, { ...options, headers, cache: 'no-store' })
   } catch {
-    throw new Error('Le serveur local est inaccessible. Vérifiez que MODSCOPE est démarré.')
+    throw new Error(t("Le serveur local est inaccessible. Vérifiez que MODSCOPE est démarré."))
   }
   if (!response.ok) {
     const data = await response.json().catch(() => null)
-    throw new Error(typeof data?.detail === 'string' ? data.detail : `Le serveur local a répondu avec une erreur (${response.status}).`)
+    throw new Error(typeof data?.detail === 'string' ? data.detail : t("Le serveur local a répondu avec une erreur ({0}).", response.status))
   }
   return response
 }
@@ -20,7 +22,7 @@ export async function importMods(
   files: File[], profile: Profile, onProgress: (done: number, total: number, name: string) => void,
 ): Promise<Analysis> {
   const { max_files, max_file_bytes } = await (await request('/health')).json()
-  if (files.length > max_files) throw new Error(`Cet import contient ${files.length} fichiers JAR. La limite est de ${max_files}.`)
+  if (files.length > max_files) throw new Error(t("Cet import contient {0} fichiers JAR. La limite est de {1}.", files.length, max_files))
   const { id } = await (await request('/imports', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
