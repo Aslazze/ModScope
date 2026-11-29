@@ -2,9 +2,19 @@
 
 MODSCOPE is an open-source dependency and removal-impact explorer for Minecraft Java Edition modpacks. It reads local Fabric and Forge JAR metadata, builds an interactive dependency graph, and estimates what a virtual removal would affect.
 
+[Download the latest release](https://github.com/Aslazze/ModScope/releases/latest)
+
+![MODSCOPE demo showing an archive selection, direct and indirect removal effects, and the affected mods highlighted in the graph](docs/demo.gif)
+
+The demo uses a sample modpack with generated JARs.
+
 [Lire la documentation en français](README.fr.md)
 
 ## Start locally
+
+On Windows x64, extract the portable ZIP from the latest release and double-click `Start MODSCOPE.cmd`. The package includes Python and the built interface and runs offline.
+
+### Run from source
 
 Install Python 3.11 or later with `venv`, Node.js 22 or later with npm, and a browser with directory selection support, such as Edge, Chrome, or Firefox. Run the command matching your system from this directory.
 

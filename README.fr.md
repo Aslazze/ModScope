@@ -4,6 +4,8 @@ MODSCOPE analyse les dépendances des modpacks Fabric et Forge de Minecraft Java
 
 [Read the English documentation](README.md)
 
+[Download the latest release](https://github.com/Aslazze/ModScope/releases/latest)
+
 ## Démarrer
 
 Installez Python 3.11 ou plus récent avec `venv`, Node.js 22 ou plus récent avec npm, et un navigateur compatible avec la sélection de dossiers, par exemple Edge, Chrome ou Firefox.
